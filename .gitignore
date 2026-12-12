@@ -1,0 +1,25 @@
+# Secrets (TomTom API key lives in .secrets/tomtom.key)
+.secrets/
+*.key
+
+# Upstream clones, built from separately (see README.md)
+/OsmAnd/
+/resources/
+
+# Build logs
+/*.log
+
+# Local Python tools
+/.venv/
+
+# Raw TomTom-derived measurements (travel times, delays): never commit TomTom data
+/notes/data/
+
+# JVM test project build output
+/plugin-tests/build/
+/plugin-tests/.gradle/
+/plugin-tests/.kotlin/
+
+# Private: research notes and plan (kept local, never published)
+/notes/
+/PLAN.md

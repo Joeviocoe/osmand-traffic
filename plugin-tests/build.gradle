@@ -1,0 +1,30 @@
+// JVM unit tests for the Traffic plugin's pure-logic files, compiled straight from the OsmAnd fork
+// (the OsmAnd module itself has no JVM unit tests). Run: ./gradlew test
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.1.20'
+}
+
+repositories { mavenCentral() }
+
+def pluginSrc = '../OsmAnd/OsmAnd/src/net/osmand/plus/plugins/traffic'
+
+sourceSets {
+    main {
+        kotlin {
+            srcDirs = [pluginSrc]
+            include 'Geo.kt', 'Site511.kt', 'RoadNames.kt', 'FlowTiles.kt', 'Api511.kt'
+        }
+    }
+}
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    implementation 'org.json:json:20240303' // Android's org.json, for Site511.kt and Api511.kt
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    environment 'FLOW_TILE', System.getenv('FLOW_TILE') ?: ''
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
